@@ -1,0 +1,185 @@
+/* Process Section */
+.process {
+    padding: 100px 0;
+    background-color: var(--bg-light);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.process-step {
+    position: relative;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Connecting Line */
+.process-step::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
+}
+
+.process-step:last-child::after {
+    display: none;
+}
+
+.step-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(44, 122, 123, 0.1);
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.step-icon {
+    width: 70px;
+    height: 70px;
+    background-color: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 20px;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.step-icon i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.process-step:hover .step-icon {
+    background-color: var(--primary-color);
+    transform: scale(1.1);
+    box-shadow: 0 0 0 10px rgba(44, 122, 123, 0.1);
+}
+
+.process-step:hover .step-icon i {
+    color: white;
+}
+
+.process-step h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.process-step p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* FAQ Section */
+.faq {
+    padding: 100px 0;
+    background-color: white;
+}
+
+.faq-container {
+    max-width: 800px;
+    /* Narrower for readability */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.accordion-item {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 20px 25px;
+    background-color: white;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+    font-family: var(--font-body);
+}
+
+.accordion-header:hover {
+    background-color: var(--bg-light);
+}
+
+.accordion-header i {
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active {
+    background-color: rgba(44, 122, 123, 0.05);
+    color: var(--primary-color);
+}
+
+.accordion-header.active i {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background-color: white;
+}
+
+.accordion-body {
+    padding: 0 25px 25px 25px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .process-step::after {
+        display: none;
+        /* Hide connecting lines on mobile */
+    }
+
+    .process-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
